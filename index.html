@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>💕 Shinuuu 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 30%, #ffecd2 60%, #f6d365 100%);
+    overflow-x: hidden;
+  }
+
+  /* ========== PAGE 1 ========== */
+  #page1 {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px;
+    position: relative;
+  }
+
+  .music-btn{
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #ff4d79;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(255,77,121,0.5);
+}
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0.4; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #c0335e;
+    text-align: center;
+    margin-bottom: 8px;
+    z-index: 1;
+    text-shadow: 2px 2px 8px rgba(255,255,255,0.8);
+    animation: titlePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes titlePulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    color: #e57fa3;
+    margin-bottom: 18px;
+    z-index: 1;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* GIF Container */
+  .gif-container {
+    z-index: 1;
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .gif-frame {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 0 30px rgba(255,105,135,0.5), 0 0 60px rgba(255,105,135,0.2);
+    overflow: hidden;
+    background: #ffe4f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounceSpin 3s ease-in-out infinite;
+  }
+
+  @keyframes bounceSpin {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  /* Animated emoji girl as GIF placeholder */
+  .gif-emoji {
+    font-size: 80px;
+    animation: emojiDance 1s steps(1) infinite;
+  }
+
+  @keyframes emojiDance {
+    0%   { transform: rotate(-10deg) scale(1.1); }
+    25%  { transform: rotate(10deg) scale(0.95); }
+    50%  { transform: rotate(-5deg) scale(1.05); }
+    75%  { transform: rotate(5deg) scale(1); }
+    100% { transform: rotate(-10deg) scale(1.1); }
+  }
+
+  .sparkles {
+    position: absolute;
+    top: -10px; right: -10px;
+    font-size: 24px;
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%,100% { opacity: 1; transform: scale(1) rotate(0); }
+    50% { opacity: 0.5; transform: scale(1.3) rotate(20deg); }
+  }
+
+  /* Gif swap note */
+  .gif-note {
+    font-size: 0.7rem;
+    color: #b0607a;
+    margin-top: 6px;
+    text-align: center;
+    z-index: 1;
+    background: rgba(255,255,255,0.6);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* Praise Boxes */
+  .praise-section {
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 24px;
+  }
+
+  .praise-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: #c0335e;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .praise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .praise-box {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 2px solid rgba(255,150,170,0.3);
+    box-shadow: 0 4px 20px rgba(255,105,135,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    animation: fadeInBox 0.6s ease both;
+  }
+
+  .praise-box:nth-child(1) { animation-delay: 0.1s; }
+  .praise-box:nth-child(2) { animation-delay: 0.2s; }
+  .praise-box:nth-child(3) { animation-delay: 0.3s; }
+  .praise-box:nth-child(4) { animation-delay: 0.4s; }
+  .praise-box:nth-child(5) {
+    grid-column: 1 / -1;
+    animation-delay: 0.5s;
+  }
+
+  @keyframes fadeInBox {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .praise-box:active {
+    transform: scale(0.95);
+  }
+
+  .praise-box:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(255,105,135,0.3);
+  }
+
+  .praise-icon { font-size: 1.8rem; margin-bottom: 4px; }
+  .praise-word {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: #c0335e;
+    font-weight: 700;
+  }
+
+  .praise-desc {
+    font-size: 0.72rem;
+    color: #888;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  /* Music Player */
+  .music-player {
+    z-index: 1;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 14px 20px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(255,105,135,0.2);
+    border: 2px solid rgba(255,150,170,0.2);
+  }
+
+  .music-icon {
+    font-size: 2rem;
+    animation: musicPulse 1s ease-in-out infinite;
+  }
+
+  @keyframes musicPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .music-info { flex: 1; }
+  .music-title { font-size: 0.9rem; font-weight: 600; color: #c0335e; }
+  .music-sub { font-size: 0.72rem; color: #aaa; }
+
+  .music-bars {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 24px;
+  }
+
+  .bar {
+    width: 4px;
+    background: linear-gradient(to top, #ff6b9d, #ffb3c6);
+    border-radius: 2px;
+    animation: barAnim 0.8s ease-in-out infinite alternate;
+  }
+
+  .bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+  .bar:nth-child(2) { height: 18px; animation-delay: 0.15s; }
+  .bar:nth-child(3) { height: 24px; animation-delay: 0.3s; }
+  .bar:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+  .bar:nth-child(5) { height: 20px; animation-delay: 0.6s; }
+
+  @keyframes barAnim {
+    from { transform: scaleY(0.4); }
+    to   { transform: scaleY(1); }
+  }
+
+  .music-note-float {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    color: #ff6b9d;
+    animation: noteFloat 3s ease-in-out infinite;
+    z-index: 5;
+  }
+
+  @keyframes noteFloat {
+    0%   { opacity: 0; transform: translateY(0) translateX(0); }
+    50%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-80px) translateX(30px); }
+  }
+
+  /* Next Button */
+  .next-btn {
+    z-index: 1;
+    background: linear-gradient(135deg, #ff6b9d, #ff4d79);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255,77,121,0.5);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .next-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    transition: width 0.4s, height 0.4s;
+  }
+
+  .next-btn:active::after { width: 200px; height: 200px; }
+  .next-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 35px rgba(255,77,121,0.6); }
+  .next-btn:active { transform: translateY(0); }
+
+  /* ========== PAGE 2 ========== */
+  #page2 {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px;
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 50%, #f6d365 100%);
+  }
+
+  #page2.active { display: flex; }
+
+  .puzzle-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 4px;
+    text-shadow: 2px 2px 10px rgba(100,50,150,0.4);
+  }
+
+  .puzzle-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .puzzle-info {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+    z-index: 1;
+  }
+
+  .puzzle-stat {
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 8px 16px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .puzzle-stat-num { font-size: 1.4rem; font-weight: 700; }
+  .puzzle-stat-lbl { font-size: 0.68rem; opacity: 0.8; }
+
+  .puzzle-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  #puzzle-board {
+    display: grid;
+    gap: 3px;
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(100,50,150,0.3);
+  }
+
+  .puzzle-piece {
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.3);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .puzzle-piece:hover:not(.empty) {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+
+  .puzzle-piece.selected {
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px #ff6b9d, 0 4px 20px rgba(255,107,157,0.5);
+    transform: scale(1.07);
+    z-index: 3;
+  }
+
+  .puzzle-piece.empty {
+    background: rgba(255,255,255,0.1) !important;
+    border: 2px dashed rgba(255,255,255,0.3);
+    cursor: default;
+  }
+
+  .puzzle-piece.correct-pos {
+    border: 2px solid rgba(100,255,150,0.7);
+  }
+
+  /* Win overlay */
+  .win-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .win-overlay.show { display: flex; }
+
+  .win-card {
+    background: linear-gradient(135deg, #fff0f5, #fff);
+    border-radius: 28px;
+    padding: 32px 28px;
+    max-width: 320px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(255,77,121,0.4);
+    animation: winPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes winPop {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .win-emoji { font-size: 4rem; margin-bottom: 8px; }
+  .win-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #c0335e;
+    margin-bottom: 8px;
+  }
+  .win-text { font-size: 0.9rem; color: #888; margin-bottom: 20px; }
+  .win-btn {
+    background: linear-gradient(135deg, #ff6b9d, #ff4d79);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(255,77,121,0.4);
+  }
+
+  .confetti-piece {
+    position: fixed;
+    pointer-events: none;
+    z-index: 101;
+    border-radius: 2px;
+    animation: confettiFall 3s linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0%   { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  .back-btn {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .back-btn:hover { background: rgba(255,255,255,0.5); }
+
+  .puzzle-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    z-index: 1;
+  }
+
+  .ctrl-btn {
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+  }
+
+  .ctrl-btn:hover { background: rgba(255,255,255,0.5); transform: translateY(-2px); }
+
+  .hint-text {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 10px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  /* Page transition */
+  .page-slide-in {
+    animation: slideInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+ <button class="music-btn" onclick="toggleMusic()">
+🎵
+</button>
+
+<audio id="bgMusic" loop>
+    <source src="6.mp3" type="audio/mpeg">
+</audio>
+<!-- ============ PAGE 1 ============ -->
+<div id="page1">
+
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsContainer"></div>
+
+  <div class="title">💕 Meri Shinuuu 💕</div>
+  <div class="subtitle">✨ The most special person ✨</div>
+
+  <!-- GIF / Dance area -->
+  <div class="gif-container">
+    <div class="gif-frame">
+      <!-- Replace src below with your GIF URL -->
+     <img id="mainGif" src="5.gif" alt="GIF" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <div class="gif-emoji" id="emojiGirl" style="display:none;">💃</div>
+    </div>
+    <div class="sparkles">✨</div>
+  </div>
+
+  <!-- Praise Boxes -->
+  <div class="praise-section">
+    <div class="praise-title">Aap itni achi kyun ho? 🥺</div>
+    <div class="praise-grid">
+
+      <div class="praise-box" onclick="praiseClick(this)">
+        <div class="praise-icon">✨</div>
+        <div class="praise-word">Khubsoorat</div>
+        <div class="praise-desc">Aap smile se<br>din roshan ho jata hai</div>
+      </div>
+
+      <div class="praise-box" onclick="praiseClick(this)">
+        <div class="praise-icon">💝</div>
+        <div class="praise-word">Pyaari</div>
+        <div class="praise-desc">Duniya ki sabse<br>caring insaan</div>
+      </div>
+
+      <div class="praise-box" onclick="praiseClick(this)">
+        <div class="praise-icon">🌟</div>
+        <div class="praise-word">Elegance</div>
+        <div class="praise-desc">Aap ki nazaakat or<br>elegance dil jeet leti hai</div>
+      </div>
+
+      <div class="praise-box" onclick="praiseClick(this)">
+        <div class="praise-icon">🦋</div>
+        <div class="praise-word">Unique</div>
+        <div class="praise-desc">Aap jaise koi<br>doosra nahin</div>
+      </div>
+
+      <div class="praise-box" onclick="praiseClick(this)">
+        <div class="praise-icon">✨</div>
+        <div class="praise-word">Sweet</div>
+        <div class="praise-desc">Aap ki har baat mein ek alag si mithaas hai 💖</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Music Player -->
+
+  <div class="music-player">
+    <div class="music-icon">🎵</div>
+    <div class="music-info">
+      <div class="music-title" id="songTitle">Behka Re — Shiraz uppal</div>
+      <div class="music-sub">Shinuuuuu 💕</div>
+    </div>
+    <div class="music-bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+  <!-- Next Button -->
+  <button class="next-btn" onclick="goToPage2()">
+    🎮 Puzzle Khelo &nbsp;→
+  </button>
+
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div id="page2">
+
+  <div class="puzzle-title">🧩 Cute Puzzle</div>
+  <div class="puzzle-subtitle">Pieces milao aur dekhlo kya hai andar 💕</div>
+
+  <div class="puzzle-info">
+    <div class="puzzle-stat">
+      <div class="puzzle-stat-num" id="moveCount">0</div>
+      <div class="puzzle-stat-lbl">Moves</div>
+    </div>
+    <div class="puzzle-stat">
+      <div class="puzzle-stat-num" id="timerDisplay">0:00</div>
+      <div class="puzzle-stat-lbl">Time</div>
+    </div>
+  </div>
+
+  <div class="puzzle-wrap">
+    <div id="puzzle-board"></div>
+  </div>
+
+  <p class="hint-text">Piece tap karo phir doosri jagah tap karo 💡</p>
+
+  <div class="puzzle-controls">
+    <button class="ctrl-btn" onclick="shufflePuzzle()">🔀 Shuffle</button>
+    <button class="ctrl-btn" onclick="solvePuzzle()">👁️ Hint</button>
+  </div>
+
+  <button class="back-btn" onclick="goToPage1()">← Wapas Jao</button>
+
+</div>
+
+<!-- Win Overlay -->
+<div class="win-overlay" id="winOverlay">
+  <div class="win-card">
+    <div class="win-emoji">🎉</div>
+    <div class="win-title">Shukriya! 💕</div>
+    <div class="win-text">Tumne puzzle complete kar liya!<br>Tum sach mein amazing ho 😍</div>
+    <button class="win-btn" onclick="closeWin()">💖 Shukriya!</button>
+  </div>
+</div>
+
+<script>
+// ============ HEARTS ============
+function createHearts() {
+  const container = document.getElementById('heartsContainer');
+  const emojis = ['❤️','💕','💖','💗','💝','✨','🌸'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (5 + Math.random() * 8) + 's';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    h.style.fontSize = (14 + Math.random() * 16) + 'px';
+    container.appendChild(h);
+  }
+}
+createHearts();
+
+function goToPage2() {
+  const music = document.getElementById('bgMusic');
+
+  if (music) {
+    music.play().catch(err => console.log(err));
+  }
+
+  document.getElementById('page1').style.display = 'none';
+  const p2 = document.getElementById('page2');
+  p2.classList.add('active', 'page-slide-in');
+  initPuzzle();
+  startTimer();
+}
+// ============ GIF REPLACE ============
+document.getElementById('mainGif').src = '5.gif';
+document.getElementById('mainGif').style.display = 'block';
+document.getElementById('emojiGirl').style.display = 'none';
+// To replace: change the src of #mainGif to your GIF URL
+// Example: document.getElementById('mainGif').src = 'https://your-gif-url.gif';
+// Then uncomment the next two lines:
+// document.getElementById('mainGif').style.display = 'block';
+// document.getElementById('emojiGirl').style.display = 'none';
+
+// ============ SONG TITLE ============
+// Replace this with your actual song title:
+// document.getElementById('songTitle').textContent = 'Your Song Name — Artist';
+
+// ============ PRAISE CLICK ============
+function praiseClick(el) {
+  el.style.transform = 'scale(1.1)';
+  el.style.background = 'rgba(255,200,220,0.9)';
+  const hearts = ['💖','💕','✨','💗','🌸'];
+  const h = document.createElement('span');
+  h.style.cssText = 'position:fixed;font-size:2rem;pointer-events:none;z-index:99;animation:popUp 1.2s ease forwards;';
+  h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  const rect = el.getBoundingClientRect();
+  h.style.left = (rect.left + rect.width/2 - 16) + 'px';
+  h.style.top = rect.top + 'px';
+  const style = document.createElement('style');
+  style.textContent = '@keyframes popUp{0%{opacity:1;transform:scale(0.5) translateY(0)}100%{opacity:0;transform:scale(1.5) translateY(-80px)}}';
+  document.head.appendChild(style);
+  document.body.appendChild(h);
+  setTimeout(() => { h.remove(); el.style.transform = ''; el.style.background = ''; }, 1200);
+}
+
+// ============ PAGE NAVIGATION ============
+function goToPage2() {
+  document.getElementById('page1').style.display = 'none';
+  const p2 = document.getElementById('page2');
+  p2.classList.add('active', 'page-slide-in');
+  initPuzzle();
+  startTimer();
+}
+
+function goToPage1() {
+  document.getElementById('page2').classList.remove('active');
+  document.getElementById('page1').style.display = 'flex';
+  stopTimer();
+}
+
+// ============ PUZZLE ============
+const GRID = 3;
+const TOTAL = GRID * GRID;
+let tiles = [];
+let selected = null;
+let moves = 0;
+let timerInterval = null;
+let seconds = 0;
+let puzzleComplete = false;
+
+// Beautiful heart/flower pattern drawn on canvas
+function buildPuzzleImage() {
+  const canvas = document.createElement('canvas');
+  const SIZE = 300;
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient
+  const grad = ctx.createRadialGradient(150,150,10,150,150,200);
+  grad.addColorStop(0, '#ff9ec4');
+  grad.addColorStop(0.5, '#ffb3d6');
+  grad.addColorStop(1, '#ffd6ea');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,SIZE,SIZE);
+
+  // Big center heart
+  ctx.save();
+  ctx.translate(150,150);
+  ctx.scale(1.4,1.4);
+  ctx.fillStyle = '#ff4d79';
+  ctx.shadowColor = 'rgba(255,77,121,0.5)';
+  ctx.shadowBlur = 20;
+  ctx.beginPath();
+  ctx.moveTo(0,-40);
+  ctx.bezierCurveTo(40,-80,80,-40,0,20);
+  ctx.bezierCurveTo(-80,-40,-40,-80,0,-40);
+  ctx.fill();
+  ctx.restore();
+
+  // Inner heart lighter
+  ctx.save();
+  ctx.translate(150,145);
+  ctx.scale(0.8,0.8);
+  ctx.fillStyle = '#ffaacc';
+  ctx.beginPath();
+  ctx.moveTo(0,-40);
+  ctx.bezierCurveTo(40,-80,80,-40,0,20);
+  ctx.bezierCurveTo(-80,-40,-40,-80,0,-40);
+  ctx.fill();
+  ctx.restore();
+
+  // Stars around
+  const starPositions = [[60,60],[240,60],[60,240],[240,240],[150,40],[150,260],[40,150],[260,150]];
+  starPositions.forEach(([x,y]) => {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.fillStyle = '#fff';
+    ctx.globalAlpha = 0.8;
+    for(let i=0;i<5;i++){
+      ctx.beginPath();
+      ctx.arc(Math.cos(i*72*Math.PI/180)*8, Math.sin(i*72*Math.PI/180)*8, 3, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+
+  // Text
+  ctx.font = 'bold 22px Dancing Script, cursive';
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(200,0,80,0.4)';
+  ctx.shadowBlur = 8;
+  ctx.fillText('My Love 💕', 150, 260);
+
+  return canvas.toDataURL();
+}
+
+function initPuzzle() {
+  moves = 0;
+  seconds = 0;
+  puzzleComplete = false;
+  document.getElementById('moveCount').textContent = 0;
+  document.getElementById('timerDisplay').textContent = '0:00';
+
+  const imgData = buildPuzzleImage();
+  tiles = Array.from({length: TOTAL}, (_,i) => i);
+
+  // Last tile is empty
+  shuffleArray(tiles);
+
+  renderPuzzle(imgData);
+  window._puzzleImg = imgData;
+}
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  // Ensure solvable: if not, swap first two non-empty
+  if (!isSolvable(arr)) {
+    const a = arr[0] === TOTAL-1 ? 1 : 0;
+    const b = arr[1] === TOTAL-1 ? 2 : (a === 1 ? 2 : 1);
+    [arr[a], arr[b]] = [arr[b], arr[a]];
+  }
+}
+
+function isSolvable(arr) {
+  let inv = 0;
+  const a = arr.filter(x => x !== TOTAL-1);
+  for (let i = 0; i < a.length; i++)
+    for (let j = i+1; j < a.length; j++)
+      if (a[i] > a[j]) inv++;
+  return inv % 2 === 0;
+}
+
+function renderPuzzle(imgData) {
+  const board = document.getElementById('puzzle-board');
+  const pSize = Math.min(window.innerWidth - 48, 320);
+  const tSize = Math.floor((pSize - 16 - (GRID-1)*3) / GRID);
+
+  board.style.gridTemplateColumns = `repeat(${GRID}, ${tSize}px)`;
+  board.innerHTML = '';
+
+  tiles.forEach((val, idx) => {
+    const piece = document.createElement('div');
+    piece.className = 'puzzle-piece' + (val === TOTAL-1 ? ' empty' : '');
+    piece.style.width = tSize + 'px';
+    piece.style.height = tSize + 'px';
+    piece.dataset.idx = idx;
+
+    if (val !== TOTAL-1) {
+      const row = Math.floor(val / GRID);
+      const col = val % GRID;
+      const bgSize = tSize * GRID + (GRID-1)*3;
+      piece.style.backgroundImage = `url(${imgData})`;
+      piece.style.backgroundSize = `${bgSize}px ${bgSize}px`;
+      piece.style.backgroundPosition = `-${col*(tSize+3)+1}px -${row*(tSize+3)+1}px`;
+
+      // Correct position highlight
+      if (val === idx) piece.classList.add('correct-pos');
+    }
+
+    if (val !== TOTAL-1) {
+      piece.addEventListener('click', () => onPieceClick(idx));
+    }
+
+    board.appendChild(piece);
+  });
+}
+
+function onPieceClick(idx) {
+  if (puzzleComplete) return;
+
+  if (selected === null) {
+    selected = idx;
+    document.querySelectorAll('.puzzle-piece')[idx].classList.add('selected');
+  } else {
+    if (selected !== idx) {
+      [tiles[selected], tiles[idx]] = [tiles[idx], tiles[selected]];
+      moves++;
+      document.getElementById('moveCount').textContent = moves;
+    }
+    selected = null;
+    renderPuzzle(window._puzzleImg);
+    checkWin();
+  }
+}
+
+function checkWin() {
+  const won = tiles.every((val, idx) => val === idx);
+  if (won) {
+    puzzleComplete = true;
+    stopTimer();
+    setTimeout(() => {
+      launchConfetti();
+      document.getElementById('winOverlay').classList.add('show');
+    }, 300);
+  }
+}
+
+function shufflePuzzle() {
+  selected = null;
+  shuffleArray(tiles);
+  renderPuzzle(window._puzzleImg);
+  moves = 0;
+  seconds = 0;
+  puzzleComplete = false;
+  document.getElementById('moveCount').textContent = 0;
+}
+
+function solvePuzzle() {
+  // Show solved state briefly
+  const saved = [...tiles];
+  tiles = Array.from({length: TOTAL}, (_,i) => i);
+  renderPuzzle(window._puzzleImg);
+  setTimeout(() => {
+    tiles = saved;
+    renderPuzzle(window._puzzleImg);
+  }, 1500);
+}
+
+function startTimer() {
+  stopTimer();
+  timerInterval = setInterval(() => {
+    seconds++;
+    const m = Math.floor(seconds/60);
+    const s = seconds % 60;
+    document.getElementById('timerDisplay').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function launchConfetti() {
+  const colors = ['#ff6b9d','#ffd700','#00e5ff','#69ff47','#ff4757'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:-10px;
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*2}s;
+      animation-duration:${2+Math.random()*2}s;
+    `;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+function closeWin() {
+  document.getElementById('winOverlay').classList.remove('show');
+  shufflePuzzle();
+}
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+</script>
+</body>
+</html>
